@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this note or the programs, please cite them as below. The result itself was first proved by B. Vignali, doi:10.5281/zenodo.25382129."
+title: "A short proof that a Poisson sprinkling of the quadrant carries no order-invariant measure"
+authors:
+  - family-names: Canli
+    given-names: Arhan
+    affiliation: Quantavane
+    email: arhan@quantavane.com
+date-released: 2026-12-23
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/arhancanli/quantavane-order-invariant-quadrant"
+preferred-citation:
+  type: article
+  title: "A short proof that a Poisson sprinkling of the quadrant carries no order-invariant measure"
+  authors:
+    - family-names: Canli
+      given-names: Arhan
+      affiliation: Quantavane
+  year: 2026
+  url: "https://github.com/arhancanli/quantavane-order-invariant-quadrant"
+references:
+  - type: article
+    title: "Who is born first? Limit shapes for uniform linear extensions of sprinkled causal sets"
+    authors:
+      - family-names: Vignali
+        given-names: Benoit
+    year: 2026
+    doi: 10.5281/zenodo.25382129

@@ -1,0 +1,183 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.2cm,top=1.9cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\Pb}{\mathbb P}\newcommand{\eps}{\varepsilon}
+\newcommand{\cM}{\mathcal M}\newcommand{\cP}{\mathcal P}\newcommand{\cU}{\mathcal U}\newcommand{\Lb}{\underline L}
+\newcommand{\vol}{\operatorname{vol}}\newcommand{\osc}{\operatorname{osc}}\newcommand{\Var}{\operatorname{Var}}\newcommand{\dv}{\operatorname{div}}
+\newcommand{\half}{\tfrac12}
+\emergencystretch=1.5em
+\title{\vspace{-8mm}A short proof that a Poisson sprinkling of the quadrant\\carries no order-invariant measure}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, 23 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $X$ be a Poisson process of intensity one in the quadrant $(0,\infty)^2$ with the coordinate order, that is, a random sprinkling of the future of a point in $1+1$ dimensional Minkowski space. Almost surely, for each minimal element $x$ of $X$, the largest probability that $x$ is the first element of a uniform linear extension of a finite down-set with $m$ elements tends to zero as $m\to\infty$. Hence almost surely $X$ carries no order-invariant measure in the sense of Brightwell and Luczak. This was first proved by Vignali (Zenodo, 18 December 2026), who also treats light cones of every dimension and, for the quadrant, gives rates. This note gives a shorter proof for the quadrant by other means: monotonicity of the density of the first element, averaging over Lorentz boosts, and one explicit barrier for a variational problem.
+\end{abstract}
+
+\section{Introduction}
+\subsection{The result}
+A \emph{causal set} is a countably infinite partially ordered set in which each element is above only finitely many others. A \emph{stem} is a finite down-set. For a finite poset $A$ let $\nu_A(x)$ be the probability that $x$ is the first (lowest) element of a uniform random linear extension of $A$. An \emph{order-invariant measure} on a causal set $P$ is the law of a random sequence $x_1x_2\cdots$ of distinct elements of $P$ such that each $\{x_1,\dots,x_k\}$ is a stem and, given this set, all its linear extensions are equally likely as the order of $x_1,\dots,x_k$ \cite{BL2}. The sequence need not exhaust $P$.
+
+Let $X$ be a Poisson process of intensity one in $Q=(0,\infty)^2$, with $(a,b)\le(a',b')$ if $a\le a'$ and $b\le b'$. Here $a,b$ are light-cone coordinates. We put $\nu_B(x)=0$ if $x\notin B$. Almost surely $X$ is a causal set, no two points share a coordinate, there are infinitely many minimal elements and there is no maximal element.
+
+\begin{theorem}\label{main} Almost surely, for each minimal element $x$ of $X$,
+\[R_m(x):=\sup\{\nu_B(x):B\text{ a stem of }X,\ |B|=m\}\longrightarrow0\qquad(m\to\infty).\]
+\end{theorem}
+\begin{corollary}\label{none} Almost surely $X$ carries no order-invariant measure, whether or not it exhausts $X$.\end{corollary}
+\begin{proof} Let $\mu$ be one. For $x$ minimal and every $m$, $\mu(x_1=x)=\sum_{|B|=m}\mu(\{x_1,\dots,x_m\}=B)\,\nu_B(x)\le R_m(x)$. So $\mu(x_1=x)=0$. But $x_1$ is one of countably many minimal elements, and these probabilities have sum one.\end{proof}
+\begin{corollary}\label{square} Almost surely, for every fixed minimal $x\in X$, the probability that $x$ is the first element of a uniform linear extension of $X\cap[0,n]^2$ tends to zero as $n\to\infty$, and so does the probability that the first element lies in $[0,1]^2$.\end{corollary}
+\begin{proof} $X\cap[0,n]^2$ is a stem, its size tends to infinity, and $X\cap[0,1]^2$ is finite.\end{proof}
+These are the answers to Problems 3 and 4 in \cite[Section~11]{BL2}: ``no'' to the first and ``yes'' to the second.
+
+\subsection{Priority}
+The result is not new. Theorem B of Vignali \cite{V} says: in the quadrant and in the light cone of every dimension $D\ge3$, almost surely, for every bounded set the probability that the first element lies in it tends to zero, uniformly over all stems with $k$ elements, as $k\to\infty$; so there is no order-invariant measure. For the quadrant this is equivalent to Theorem~\ref{main}, since a bounded set contains finitely many points of $X$. His paper also gives rates for the quadrant and limit shape theorems for uniform linear extensions of sprinkled causal sets. Our proof was written without knowledge of that paper, which we found afterwards, when we looked for earlier work. We have read the statements of that paper, not its proofs. By its introduction, the proof there uses the explicit limit shape of the square for the quadrant, and barriers for the cones. Here the quadrant is treated with a barrier, without an explicit solution.
+
+\subsection{Why it is true}
+Write $\beta=\log(a/b)$. A Lorentz boost shifts $\beta$ and preserves the order, the area and the law of $X$. For a uniform linear extension of a large stem write the label of the point $(a,b)$ on a large scale as $ab/q$. The limit shape maximises $\int\frac12\log(L_aL_b)$, and for slowly varying $q$ its Euler equation is the heat equation $\partial_sq=2\,\partial_\beta^2q$ in the time $s=-\frac12\log(ab)$. So on the way down from label $N$ to label $k$ the profile spreads over the boosts, with variance about $2\log(N/k)$. In an infinite sprinkling the spreading has lasted for infinite time, and nothing is left at a finite $\beta$. This paragraph is a heuristic; we prove no rate. The proof makes it precise with a supersolution of the exact equation (Section~\ref{barrier}). It needs this only down to the scale $\kappa N$ with a small constant $\kappa$; below this scale a soft averaging argument is enough (Section~\ref{boosts}).
+
+Two properties of $X$ do the work, boost invariance and Poisson counting. On the grid $\mathbb N\times\mathbb N$, which is not boost invariant, order-invariant measures exist, for example the Plancherel measure \cite[Section~10]{BL2}. They also exist for the points of $X$ with $|\beta|\le\beta_0$: each of these points is incomparable to only finitely many others, and \cite[Corollary~7.2]{BL2} applies.
+
+\subsection{Meaning and limits}
+Order-invariance says that the labels of birth have no meaning; it goes back to the growth models of Rideout and Sorkin \cite{RS}. Brightwell and Luczak ask for order-invariant \emph{processes}, which generate a random causal set element by element \cite{BL1}, with outcomes that look like sprinklings.
+\begin{corollary}\label{growth} Let $\cP$ be the (measurable) class of causal sets without maximal elements in which $R_m(x)\to0$ for each minimal $x$. Almost surely $X$ belongs to $\cP$. The outcome of an order-invariant process belongs to $\cP$ with probability zero.\end{corollary}
+\begin{proof} The first claim is Theorem~\ref{main}. The second does not follow at once from Corollary~\ref{none}: a countable antichain carries no order-invariant measure \cite[Example~3]{BL2}, but it is the outcome of an order-invariant process with random labels. Now every order-invariant process is a mixture of extremal ones \cite[Corollary~7.6]{BL1}, and the outcome of an extremal one is almost surely a fixed poset in which some marked maximal elements are replaced by infinite antichains \cite[Theorem~8.1]{BL1}. If an element is marked, the outcome has maximal elements and is not in $\cP$. If none is marked, the process is an order-invariant measure on a fixed causal set, and this is not in $\cP$ by the proof of Corollary~\ref{none}. (The same argument is in \cite[Remark~14.20]{V}.)\end{proof}
+In words: suppose that a universe grows one event at a time and only the relation of cause and effect may matter, not the labels of birth. Then its complete outcome cannot be a typical random sprinkling of the future of a point in $1+1$ dimensions. There is no fair way to choose the first event, since the choice runs away along the light rays.
+
+The limits are these. The statement is about complete, infinite sprinklings; for each finite one the uniform measure is order-invariant. It is about typical sprinklings, a set of probability one that we do not describe. It says nothing about causal sets that only resemble a sprinkling, about regions away from the light rays, or about quantum growth. For higher dimensions see \cite{V}. It is not evidence against causal sets as such.
+
+\section{Random times and monotonicity}
+For a finite poset $A$ and $T>0$ let $t=t^{A}$ be uniform on the set $O_T(A)$ of order-preserving maps $A\to[0,T]$. The order of the times is a uniform linear extension of $A$, independent of the set of their values, which are $|A|$ independent uniform points. For $x$ minimal in $A$ the density of $t_x$ is non-increasing, since a larger $t_x$ leaves less room for the other times. Let $g_{A,T}(x)$ be its limit at $0$. Up to $O(h^2)$, the event $t_x\le h$ means that $x$ is first and the smallest time is $\le h$, so
+\begin{equation}\label{g}g_{A,T}(x)=|A|\,\nu_A(x)/T,\qquad\textstyle\sum_{x}g_{A,T}(x)=|A|/T.\end{equation}
+For $r<T$ let $A_r=\{z:t_z\le r\}$, a stem of $A$. Its size is binomial with parameters $|A|,r/T$. Given $A_r=B$, the times of $B$ are uniform on $O_r(B)$. As $\Pb(t_x\le h\mid A_r)/h$ increases when $h\downarrow0$,
+\begin{equation}\label{restrict}g_{A,T}(x)=\E\,g_{A_r,r}(x),\qquad\text{with }g_{A_r,r}(x)=0\text{ if }x\notin A_r .\end{equation}
+
+\begin{lemma}\label{mono}{\rm(a)} If $A$ is a down-set of $A'$, the restriction of $t^{A'}$ to $A$ is stochastically smaller than $t^A$. {\rm(b)} If $U$ is an up-set of $A$, the restriction of $t^A$ to $U$ is stochastically larger than $t^U$. So for minimal $x$, at the same $T$: $g_{A,T}(x)\le g_{A',T}(x)$ in {\rm(a)}, and $g_{A,T}(x)\le g_{U,T}(x)$ in {\rm(b)} if $x\in U$.\end{lemma}
+\begin{proof} $O_T(A)$ is closed under coordinatewise maximum and minimum, so the uniform law on it is positively associated (the FKG inequality \cite{P}; one may also pass to the limit from the points of a fine grid in $O_T(A)$, which form a finite distributive lattice). In (a) the law of $t^{A'}$ on $A$ has with respect to the law of $t^A$ a density proportional to $V(t)$, the volume of the admissible times on $A'\setminus A$. No element of $A'\setminus A$ is below an element of $A$, so the times on $A$ give only lower bounds for the others, and $V$ is non-increasing. In (b) they give only upper bounds, and $V$ is non-decreasing. For $g$ compare $\Pb(t_x\le h)/h$ and let $h\to0$.\end{proof}
+For the first element, (b) says $\nu_A(x)\le\frac{|U|}{|A|}\nu_U(x)$. Without the factor this is a case of an inequality of Fishburn, see \cite[Lemma~8.2 and Theorem~8.3]{BL1}.
+
+\section{Averaging over boosts}\label{boosts}
+For $z=(a,b)$ put $|z|=ab$, the area of the rectangle below $z$, and $\beta(z)=\log(a/b)$. Then $da\,db=\frac12d|z|\,d\beta$. The boost $(a,b)\mapsto(e^{\theta/2}a,e^{-\theta/2}b)$ preserves the order, $|z|$ and the law of $X$, and adds $\theta$ to $\beta$. Let $W_m$ be the set of minimal $x\in X$ with $|\beta(x)|\le m$ and $|x|\ge e^{-m}$. Their coordinates are at least $e^{-m}$, and every minimal element is in $W_m$ for large $m$.
+
+\begin{lemma}\label{static} Let $S\ge1$, $r>0$, $\Lambda\ge\max(4m,\log S,1)$ and $K=\{z\in X:|z|\le S,\ a,b\ge e^{-\Lambda}\}$. Then $\E\sum_{x\in W_m\cap K}g_{K,r}(x)\le4mS/r$.\end{lemma}
+\begin{proof} Let $|\theta|\le\Lambda/2$. By boost invariance the left side does not change if we replace $W_m$ by the set $W^\theta$ of minimal $x$ with $|\beta(x)-\theta|\le m$, $|x|\ge e^{-m}$, and $K$ by $K^\theta=\{z\in X:|z|\le S,\ a\ge e^{\theta/2-\Lambda},\ b\ge e^{-\theta/2-\Lambda}\}$. The set $K'=\{z\in X:|z|\le S,\ a,b\ge e^{-\Lambda/2}\}$ is an up-set of $K^\theta$. Points of $W^\theta$ have coordinates at least $e^{-m-\Lambda/4}\ge e^{-\Lambda/2}$, so $W^\theta\cap K^\theta\subset K'$, and Lemma~\ref{mono}(b) gives $g_{K^\theta,r}(x)\le g_{K',r}(x)$ there. Average over $\theta$. Each $x$ is in $W^\theta$ for a set of $\theta$ of length at most $2m$. By \eqref{g} the left side is at most $\frac{2m}\Lambda\,\E|K'|/r$, and $\E|K'|\le S(\log S+\Lambda)\le2S\Lambda$.\end{proof}
+
+\section{The spreading lemma and the proof of Theorem \ref{main}}
+\begin{lemma}\label{spread} For each $\delta\in(0,1)$ there are $\kappa\in(0,1)$ and $\eps_T\to0$ such that, with $r=\kappa T$ and $\omega_T=(\log T)^2$, the following has $X$-probability tending to one as $T\to\infty$ through the integers: for \emph{every} stem $B$ with $|B|=T$ and uniform times $t$ on $O_T(B)$,
+\[\Pb\bigl(\text{some }z\in B_r\text{ has }|\beta(z)|\le\omega_T\text{ and }|z|>\delta r\bigr)\le\eps_T .\]
+\end{lemma}
+\begin{proof}[Proof of Theorem \ref{main} from Lemma \ref{spread}] Fix $m$ and $\delta$. Put $\Lambda=\omega_T/4$, $Q_0=[e^{-\Lambda},\infty)^2$, $S=\delta r$. With $X$-probability tending to one, every $z\in Q_0$ with at most $T$ points of $X$ below it has $|z|\le4T$. Indeed, if $|z|>4T$ then $z$ is above a point $z'\in Q_0$ with $|z'|=4T$; there are $O(\omega_T)$ points $z_i$ with $|z_i|=3T$ such that each $z'$ is above one of them, and up to probability $e^{-cT}$ the rectangle below a given $z_i$ contains more than $T$ points of $X$. If $z\in Q_0$ and $|z|\le4T$ then $|\beta(z)|\le2\Lambda+\log4T\le\omega_T$ for large $T$.
+
+Let $B$ be a stem with $|B|=T$ and let $H$ be the event, for the times $t$, that no $z\in B_r$ has $|\beta(z)|\le\omega_T$ and $|z|>\delta r$. On $H$ the set $U=B_r\cap Q_0$ is contained in the set $K$ of Lemma~\ref{static}. It is an up-set of $B_r$ and a down-set of $K$. So Lemma~\ref{mono}, first (b), then (a), gives $g_{B_r,r}(x)\le g_{U,r}(x)\le g_{K,r}(x)$ for $x\in W_m\cap B_r$. With \eqref{g}, \eqref{restrict} and $\E(|B_r|/r)^2\le1+1/r\le2$,
+\[\sum_{x\in W_m}\nu_B(x)=\E\sum_{x\in W_m}g_{B_r,r}(x)\le\Psi_T+\E\bigl[1_{H^c}|B_r|/r\bigr]\le\Psi_T+\sqrt{2\eps_T},\qquad\Psi_T=\sum_{x\in W_m\cap K}g_{K,r}(x).\]
+The right side does not depend on $B$, and $\E\Psi_T\le4m\delta$ by Lemma~\ref{static}. Let
+\[s_n=\sup\nolimits_{|B|=n}\sum\nolimits_{x\in W_m}\nu_B(x).\]
+This is non-increasing in $n$: remove the last element of a uniform linear extension; this leaves the first one unchanged and gives a mixture of uniform linear extensions of stems with $n-1$ elements. As $s_T\le\Psi_T+\sqrt{2\eps_T}$ with $X$-probability tending to one, Markov's inequality gives $\Pb(\lim s_n\ge\sqrt\delta)\le4m\sqrt\delta$. Let $\delta\to0$: almost surely $s_n\to0$. This holds for every $m$, and each minimal $x$ is in some $W_m$.\end{proof}
+
+\section{A variational principle}
+Now $T\to\infty$, and $u=z/\sqrt T$ are macroscopic coordinates. Let $E\subset[0,c_E]^2$ be a finite union of closed squares of a grid that is order-convex: $v\le u\le v'$ and $v,v'\in E$ imply $u\in E$. Let $\cM_E$ be the set of order-preserving functions $L:E\to[0,1]$. It is compact in $L^1(E)$. The derivatives $\partial_aL,\partial_bL$ are non-negative measures; let $L_a,L_b$ be the densities of their absolutely continuous parts, and
+\[J_E(L)=\int_E\half\log(L_aL_b)\in[-\infty,\infty).\]
+Since $\int_EL_a,\int_EL_b\le c_E$, the positive part is integrable. $J_E$ is \emph{upper semicontinuous}: for smooth $\chi$ with compact support in the interior of $E$, $0\le\chi\le1$,
+\[\int\chi\log L_a=\inf_{\varphi>0\text{ smooth}}\Bigl(-\int L\,\partial_a(\chi\varphi)-\int\chi(1+\log\varphi)\Bigr)\]
+because $\log y\le\varphi y-1-\log\varphi$; this is an infimum of continuous functions of $L$. And $\int(1-\chi)\log L_a\le\alpha\log(c_E/\alpha)$ with $\alpha=\int_E(1-\chi)$, by Jensen's inequality. So $J_E$ attains its maximum on each non-empty closed set.
+
+Let $X_E=X\cap\sqrt TE$, let $t$ be uniform on $O_T(X_E)$, and let $\tau(u)=\max\{t_z/T:z\in X_E,z\le\sqrt Tu\}$ ($0$ if there is no such $z$) be its profile. Then $\tau\in\cM_E$ and $\tau(z/\sqrt T)=t_z/T$ for $z\in X_E$.
+
+\begin{proposition}\label{ld} Let $F\subset\cM_E$ be closed with $\sup_FJ_E<\sup J_E$. There are $\zeta>0$ and $C$ such that $\Pb_X\bigl(\Pb(\tau\in F\mid X)>e^{-\zeta T}\bigr)\le CT^{-1/2}$.\end{proposition}
+We compare volumes. ``With high probability'' means with $X$-probability $1-O(T^{-1/2})$. $C$ is a constant that may change.
+
+\smallskip\noindent\textbf{Step 1: a crude bound.} Among $n$ uniform points in a rectangle the expected number of antichains with $k$ elements is $\binom nk/k!\le(e^2n/k^2)^k$. For $k=\lceil3\sqrt n\,\rceil$ this is at most $(e^2/9)^{3\sqrt n}$. If there is none, the poset is a union of $k$ chains \cite{D} and has at most $k^n$ linear extensions. So for each interval $I$ of length $h$, up to probability $e^{-c\sqrt n}$,
+\begin{equation}\label{crude}\vol\{t:\text{order-preserving, with values in }I\}\le k^nh^n/n!\le(Ch/\sqrt n)^n .\end{equation}
+
+\smallskip\noindent\textbf{Step 2: the local constant.} Let $Z(l,h)$ be the volume of the set of $e\in[-h,h]^{X\cap[0,l]^2}$ for which $z=(a,b)\mapsto a+b+e_z$ is order-preserving. Let $\bar e(\eta)=\limsup_ll^{-2}\E\log Z(l,\eta l)$, which is non-decreasing in $\eta$, and $c=\lim_{\eta\downarrow0}\bar e(\eta)$. By \eqref{crude}, and $Z\le(2h)^n$ on the exceptional event, $c<\infty$. Let $\rho_z$ be the distance, in the maximum norm, from $z$ to the other points of $X$. All $e$ with $0\le e_z\le\min(h,\rho_z/2)$ are admissible, so $\log Z\ge\sum_z\log\min(h,\rho_z/2)$ and $c>-\infty$. These two bounds also show that $\log Z$ is square integrable. For $l\ge l_0(\eta)$,
+\begin{equation}\label{var}\Var\log Z(l,\eta l)\le Cl^2\log^2l .\end{equation}
+By the Poincar\'e inequality for Poisson processes \cite{W}, \cite[(1.8)]{LP}, $\Var\log Z\le\int\E(\log Z(X\cup\{z\})-\log Z(X))^2dz$. The difference is the logarithm of the mean length of the interval that the other values leave for $e_z$. This length is at most $2h$. The map $e\mapsto(1-l^{-2})e$ sends the admissible set into itself and multiplies volumes by $(1-l^{-2})^n$. In the image all constraints hold with a margin, and the interval has length at least $l^{-2}\min(h,\rho_z)$. So the difference is at most $C\log l+2nl^{-2}+|\log\min(h,\rho_z)|$ in absolute value, and its second moment is $O(\log^2l)$.
+
+For $p,q>0$ the map $(a,b)\mapsto(a\sqrt{p/q},b\sqrt{q/p})$ preserves the law of $X$ and turns $pa+qb$ into $\sqrt{pq}\,(a+b)$. We call the preimage of a square of side $l$ a \emph{tilted square} of side $l$ for $(p,q)$. For its $n$ points, the volume of the order-preserving perturbations $pa+qb+\sqrt{pq}\,e_z$, $|e_z|\le h$, is $(pq)^{n/2}$ times a copy of $Z(l,h)$.
+
+\smallskip\noindent\textbf{Step 3: lower bound.} \emph{For each $\zeta>0$, with high probability,}
+\begin{equation}\label{lower}\log\vol O_T(X_E)\ge\half|X_E|\log T+T\bigl(c|E|+\sup J_E-\zeta\bigr).\end{equation}
+Take $L\in\cM_E$ with $J_E(L)$ near the supremum. Extend it to $\R^2$ by $\sup\{L(v):v\in E,v\le u\}$, convolve with a narrow smooth kernel, multiply by $1-3\eps$ and add $\eps+\eps(a+b)/(2c_E)$. The result $L^\eps$ is smooth, has values in $[\eps,1-\eps]$ on $E$ and derivatives $\ge c_1>0$, and $J_E(L^\eps)\ge J_E(L)-o(1)$ by Fatou's lemma, as the derivatives of the convolution are at least the convolutions of $L_a,L_b$.
+
+Now fix a small $\eta$, then $l$ with $\E\log Z(l,\eta l)\ge(c-\eta)l^2$, then macroscopic cells so small that in each cell the derivatives of $L^\eps$ are within a factor $1\pm\frac14\sqrt\eta$ of their values $(p,q)$ at the centre. Then let $T\to\infty$. Fill the cells with disjoint microscopic tilted squares of the fixed side $l$; an area fraction $O(T^{-1/2})$ remains. In a tilted square take $e$ from the set that defines $Z(l,h)$, $h=\eta l$, let $d(z)$ be the distance to the boundary (in the coordinates of the square), and put
+\[t_z=T\,L^\eps(z/\sqrt T)+\sqrt{Tpq}\,\phi(z)e_z,\qquad\phi(z)=\min\bigl(1-2\sqrt\eta,\ \sqrt\eta\,d(z)/h\bigr).\]
+For the remaining points put $t_z=TL^\eps(z/\sqrt T)+e_z$ with $0\le e_z\le\sqrt{\eta T}\,c_1\min(1,\rho_z)$.
+
+\emph{These $t$ are in $O_T(X_E)$ for large $T$.} Let $z<z'$ be in one tilted square, and let $\Delta$ be the increase of $a+b$ in its coordinates. $TL^\eps$ increases by at least $(1-\frac14\sqrt\eta)\sqrt{Tpq}\,\Delta$. Moreover $e_{z'}-e_z\ge-\Delta$ and $|\phi(z')-\phi(z)|h\le\sqrt\eta\,\Delta$. So $t_{z'}-t_z\ge\sqrt{Tpq}\,\Delta\,(1-\frac14\sqrt\eta-\phi(z')-\sqrt\eta)\ge\frac34\sqrt{\eta Tpq}\,\Delta>0$. If $z<z'$ are not in one tilted square, the perturbation at each of them is at most $2\sqrt\eta$ times the increase of $TL^\eps$ from $z$ to $z'$: for a point in a tilted square it is at most $\sqrt{Tpq}\sqrt\eta\,d(z)$, and a monotone path must cross the distance $d(z)$ inside the square; for the other points use $c_1$ and $\rho_z$. As $4\sqrt\eta<1$ the order is preserved.
+
+\emph{Volume.} In a tilted square $\E\sum_z\log(1/\phi(z))\le4\sqrt\eta\,l^2+4l\int_0^{h/\sqrt\eta}\log\frac{h}{\sqrt\eta\,y}\,dy=8\sqrt\eta\,l^2$. So $\log\vol O_T(X_E)-\frac12|X_E|\log T$ is at least a sum of $O(T)$ local contributions of finite range and bounded variance ($n\log\sqrt{pq}+\log Z+\sum\log\phi$ for the tilted squares), with mean at least $T(J_E(L^\eps)+c|E|-C_E\sqrt\eta)$. Chebyshev's inequality gives \eqref{lower}.
+
+\smallskip\noindent\textbf{Step 4: upper bound.} \emph{For $L\in\cM_E$ and $\zeta>0$ there is an $L^1$-neighbourhood $\cU$ of $L$ such that, with high probability,}
+\begin{equation}\label{upper}\log\vol\{t\in O_T(X_E):\tau\in\cU\}\le\half|X_E|\log T+T\bigl(c|E|+J_E(L)+\zeta\bigr),\end{equation}
+\emph{with $-1/\zeta$ instead of $J_E(L)+\zeta$ if $J_E(L)=-\infty$.} Monotone functions of two variables are differentiable almost everywhere \cite{CC}, and the gradient is $(L_a,L_b)$. Choose small numbers in the order $\eta',\eta,\xi$ and then the side $\lambda$ of a grid that refines the one of $E$, each depending on the earlier ones and on $L$. Write $\hat p=\max(p,\eta')$, $\hat q=\max(q,\eta')$. Let $E'$ be the set of $u\in E$ with $|L(v)-L(u)-\nabla L(u)(v-u)|\le\frac12\eta\lambda$ for all $v\in E$ with $|v-u|\le\lambda$. For small $\lambda$ we have $|E\setminus E'|\le\xi$. Call a grid square $\Gamma$ good if $|\Gamma\setminus E'|\le\sqrt\xi\,|\Gamma|$. The bad ones have total area at most $\sqrt\xi$. In a good square choose $u\in\Gamma\cap E'$, let $(p,q)=\nabla L(u)$ and let $\ell$ be the affine function of $u$. At the other points of $\Gamma\cap E'$ the gradient differs by at most $4\eta$, so $\log\hat p$ and $\log\hat q$ differ by at most $4\eta/\eta'$ and it does not matter which $u$ we chose.
+
+If $\tau\in\cM_E$ is close enough to $L$ in $L^1$, then $|\tau-\ell|\le2\eta\lambda$ on the concentric square $\Gamma^\circ$ of side $(1-\eta)\lambda$, for all good $\Gamma$. For if $\tau(v)>\ell(v)+2\eta\lambda$, then $\tau\ge L+\eta\lambda$ on $v+[0,s]^2$ with $s=\eta\lambda/(2+2p+2q)$, by monotonicity; similarly from below. Now drop all order relations between points in different pieces of the following partition. This only increases the volume.
+
+(A) \emph{Good squares with $p,q\ge\eta'$.} Fill $\sqrt T\Gamma^\circ$ with tilted squares of side $l=\lambda\sqrt{\eta T/(pq)}$. As $|t_z-T\ell|\le2\eta\lambda T=2\sqrt\eta\,l\sqrt{Tpq}$, each contributes at most $n\log\sqrt{Tpq}+\log Z(l,2\sqrt\eta\,l)$. By \eqref{var} the last term is with high probability at most $(\bar e(2\sqrt\eta)+\xi)l^2$.
+
+(B) \emph{Good squares with $\min(p,q)<\eta'$.} Fill $\Gamma^\circ$ with rectangles of sides $\sqrt\eta\lambda/\hat p$, $\sqrt\eta\lambda/\hat q$. In each, the times lie in an interval of length at most $6\sqrt\eta\lambda T$. By \eqref{crude} the contribution is at most $n(\frac12\log T+\frac12\log(\hat p\hat q)+C)$.
+
+(C) \emph{The rest}: the bad squares, the sets $\Gamma\setminus\Gamma^\circ$, and what is left over in (A) and (B). These are rectangles $P$, at most $C$ in each grid square. Their total area $\alpha$ is at most $C(\sqrt\xi+|E|\sqrt\eta/\eta')$. By \eqref{crude} each contributes at most $n(\frac12\log T+\log\osc_P-\frac12\log|P|+C)$, where $\osc_P$ is the oscillation of $\tau$ on the points of the grid square that contains $P$. (Divide the set of $t$ into finitely many classes, their number independent of $T$, according to the dyadic sizes and positions of these oscillations.) Along a diagonal of grid squares the oscillations have sum at most one, so $\sum_P\osc_P\le C_E/\lambda$. As $|P|\le\lambda^2$, Jensen's inequality gives
+\[\sum_P|P|\log\frac{\osc_P}{\sqrt{|P|}}\le\alpha\log\Bigl(\frac1\alpha\sum_P\sqrt{|P|}\,\osc_P\Bigr)\le\alpha\log\frac{C_E}\alpha .\]
+
+Each piece with macroscopic area $\gamma$ has $n=(1+o(1))\gamma T$ points with high probability. For fixed $\eta'$ and $\eta,\xi,\lambda\to0$ the sum is therefore at most $\frac12|X_E|\log T+T\bigl(\int_E\frac12\log(\hat L_a\hat L_b)+c|E|+C|\{\min(L_a,L_b)<2\eta'\}|+o(1)\bigr)$, where $\hat L_a=\max(L_a,\eta')$ and $\hat L_b=\max(L_b,\eta')$. As $\eta'\to0$ the integral decreases to $J_E(L)$, and the area tends to $|\{L_aL_b=0\}|$, which is zero if $J_E(L)>-\infty$. This proves \eqref{upper}.
+
+\smallskip\noindent\textbf{Step 5.} Cover the compact set $F$ by finitely many neighbourhoods $\cU$ from Step 4, with $\zeta$ small compared with $\sup J_E-\sup_FJ_E$, and divide by \eqref{lower}. The terms $c|E|$ and $\frac12|X_E|\log T$ cancel. This proves Proposition~\ref{ld}.\hfill$\square$
+
+\section{An explicit barrier}\label{barrier}
+\begin{lemma}\label{bar} For each $\delta\in(0,1)$ there are $\kappa\in(0,1)$ and $R\ge2$ with the following property. Put $p_1=\sqrt{\kappa\delta/2}$, $p=(p_1,p_1)$, $V=[p_1/R,\infty)^2$. Let $D\subset[0,\infty)^2$ be a down-set of area at most $4$ with $p$ in its interior, a finite union of squares of a grid that contains the lines $a=p_1/R$ and $b=p_1/R$. Then every maximiser $L$ of $J_E$ on $\cM_E$, $E=D\cap V$, satisfies $L>3\kappa$ almost everywhere on $\{u\in E:u\ge p\}$.\end{lemma}
+\begin{proof} \emph{The equation.} Use $\beta=\log(a/b)$ and $s=-\frac12\log(ab/4)$. On $D$ we have $ab\le4$, as $D$ contains the rectangle below each of its points, so $s\ge0$. For a positive function $q(s,\beta)$ and $w>0$ put $\Lb=ab/q-w$. With $\mathsf U=\log a$, $\mathsf V=\log b$ one has $\Lb_a=(b/q^2)(q-q_{\mathsf U})$, $\Lb_b=(a/q^2)(q-q_{\mathsf V})$ and
+\begin{equation}\label{N}\dv\bigl(1/\Lb_a,1/\Lb_b\bigr)=\frac{N(q)}{ab},\quad N(q)=\partial_{\mathsf U}\frac{q^2}{q-q_{\mathsf U}}+\partial_{\mathsf V}\frac{q^2}{q-q_{\mathsf V}}=-q_s+2q_{\beta\beta}+\half q_{ss}+e,\end{equation}
+where $e=\partial_{\mathsf U}\frac{q_{\mathsf U}^2}{q-q_{\mathsf U}}+\partial_{\mathsf V}\frac{q_{\mathsf V}^2}{q-q_{\mathsf V}}$. If $\mu:=\max(|q_{\mathsf U}|,|q_{\mathsf V}|)/q\le\frac12$ then $\Lb_a,\Lb_b>0$ and $|e|\le C(\mu^3q+\mu|D^2q|)$, where $D^2q$ stands for the second derivatives.
+
+\emph{The barrier.} Let $Q_D(\beta)=\sup\{ab:(a,b)\in D,\log(a/b)=\beta\}\le4$. Then $\int Q_Dd\beta=2|D|\le8$, and $Q_D(\beta')\ge Q_D(\beta)e^{-|\beta'-\beta|}$ since $D$ is a down-set. Let $w_1=\delta/32$, $\sigma=\sigma_0+s$, $G_\sigma(y)=(8\pi\sigma)^{-1/2}e^{-y^2/8\sigma}$, and
+\[q=w_1+\psi+P+Y,\quad\psi=w_1\Bigl(1-\frac{\sigma_0}\sigma\Bigr),\quad P=7\sqrt{\sigma_0}\int G_\sigma(\beta-\beta')Q_D(\beta')d\beta',\quad Y=\frac{w_1}e\cosh(\alpha\beta)e^{4\alpha^2s}.\]
+Choose the constants in this order. First $\sigma_0=C_0w_1^{-6}$ with a large absolute constant $C_0$. Then $\kappa$ so small that at $p$, where $s=s_p:=\frac12\log(8/\kappa\delta)$, we have $P\le56\sqrt{\sigma_0}(8\pi s_p)^{-1/2}\le w_1$. Then $w=\kappa/8$ and $s_{\max}=\frac12\log(4/(ww_1))=s_p+\frac12\log128$. Then $\alpha>0$ small, with $4\alpha^2s_{\max}\le1$. Last, $R$ large. None of them depends on $D$.
+
+(i) \emph{$N(q)<0$ and $\mu\le\frac12$ for $0\le s\le s_{\max}$ and all $\beta$.} We have $P_s=2P_{\beta\beta}$. The linear part of $N(q)$ is $-w_1\sigma_0\sigma^{-2}-w_1\sigma_0\sigma^{-3}+\frac12P_{ss}-(2\alpha^2-8\alpha^4)Y$. The kernel gives $|P_\beta|\le C\sqrt{\sigma_0}\,\sigma^{-1}$, $|P_{\beta\beta}|\le C\sqrt{\sigma_0}\,\sigma^{-3/2}$, $|P_{s\beta}|\le C\sqrt{\sigma_0}\,\sigma^{-2}$, $|P_{ss}|\le C\sqrt{\sigma_0}\,\sigma^{-5/2}$. Hence, with $\sigma_0\ge1$ and the derivatives of $\psi$ included,
+\[\mu q\le C\sqrt{\sigma_0}\,\sigma^{-1}+2\alpha Y,\qquad|D^2q|\le C(\sqrt{\sigma_0}\,\sigma^{-3/2}+\alpha^2Y).\]
+As $q\ge w_1$ and $q\ge Y$, this gives $\mu\le\frac12$ and
+\[|e|+\half|P_{ss}|\le C\Bigl(\frac{\sigma_0^{3/2}}{w_1^2\sigma^3}+\frac{\sigma_0}{w_1\sigma^{5/2}}+\frac{\sqrt{\sigma_0}}{\sigma^{5/2}}+\frac{\alpha\sqrt{\sigma_0}}{\sigma^{3/2}}+\frac{\alpha^2\sqrt{\sigma_0}}\sigma+\alpha^3Y\Bigr).\]
+Divided by $w_1\sigma_0\sigma^{-2}$, the first three terms are at most $\sigma_0^{-1/2}w_1^{-3}$, $\sigma_0^{-1/2}w_1^{-2}$ and $\sigma_0^{-1}w_1^{-1}$, which are small for large $C_0$. The next two are small for small $\alpha$, since $s\le s_{\max}$ is bounded. The last is absorbed by $\alpha^2Y$. So $N(q)<0$.
+
+(ii) \emph{$ab\le q$ on $D$, so $\Lb<1$.} This is clear if $ab\le w_1$. Otherwise $s\le\frac12\log(4/w_1)\le\sigma_0$ and $\sigma\le2\sigma_0$, so $P\ge7\sqrt{\sigma_0}\,ab\int_{-1}^1e^{-|y|}dy\,(16\pi\sigma_0)^{-1/2}e^{-1/8}\ge1.1\,ab$.
+
+(iii) \emph{$\Lb<0$ on $E$ where $ab\le ww_1$, and where $a\le2p_1/R$ or $b\le2p_1/R$.} The first is clear as $q>w_1$. In the second case, if $ab>ww_1$, then $|\beta|\ge\log(ww_1R^2/4p_1^2)$. For large $R$ this makes $q\ge Y\ge\frac{w_1}{2e}e^{\alpha|\beta|}>4/w\ge ab/w$. So $\Lb>0$ only where $s<s_{\max}$, and there $\Lb$ has positive derivatives by (i). When $u$ increases, $s$ decreases, so $\max(\Lb,0)$ is order-preserving on $E$.
+
+(iv) \emph{$\Lb>3\kappa$ on $\{u\in E:u\ge p\}$.} At $p$ each of the four terms of $q$ is at most $w_1$, so $q(p)\le4w_1=\delta/8$ and $\Lb(p)\ge\frac{\kappa\delta}2\cdot\frac8\delta-\frac\kappa8>3\kappa$. By (iii) $\Lb$ increases from there.
+
+\emph{Comparison.} Let $L$ be a maximiser; $J_E(L)$ is finite, since $J_E$ is finite at a small multiple of $a+b$. Put $v=(\Lb-L)^+$ and $L^1=\max(L,\Lb)=\max(L,\Lb,0)$. By (ii) and (iii), $L^1\in\cM_E$. Suppose that $v$ is not zero almost everywhere. Let $\Phi=(1/\Lb_a,1/\Lb_b)$, which is positive and smooth where $s\le s_{\max}$. Almost everywhere on $\{v>0\}$ the gradient of $L^1$ is that of $\Lb$, and elsewhere it is that of $L$. By $\log x-\log y\ge1-y/x$,
+\[J_E(L^1)-J_E(L)\ \ge\ \half\int_{\{v>0\}}\Phi\cdot\nabla v\ \ge\ \half\int_E\Phi\cdot dDv .\]
+The second step holds since $\Lb$ is smooth and $L$ is monotone, so that on each line parallel to an axis the singular part of the derivative of $v$ is non-positive. Integrate by parts on these lines. The section of $E$ is an interval; at its lower end $v=0$ by (iii), and at its upper end the boundary term is non-negative. So the right side is at least $-\frac12\int_Ev\,\dv\Phi=-\frac12\int_Ev\,N(q)/(ab)>0$, a contradiction to the choice of $L$. Hence $L\ge\Lb$ almost everywhere, and (iv) gives the claim.\end{proof}
+
+\section{Proof of Lemma \ref{spread}}
+Take $\kappa,R$ from Lemma~\ref{bar}. Let $B$ be a stem with $|B|=T$ and suppose that $z\in B_r$, $|\beta(z)|\le\omega_T$, $|z|>\delta r$. Consider the nodes $y$ with $|y|=\delta r/2$ and $\beta(y)\in0.2\,\mathbb Z$, $|\beta(y)|\le\omega_T+1$. If $y$ is a node with $|\beta(y)-\beta(z)|\le0.1$, then $z$ is above the whole box $\Gamma_y=\{u:y\le u\le e^{0.2}y\}$, because $e^{0.2+0.05}<\sqrt2$. So all points of $X$ in $\Gamma_y$ belong to $B$ and have times at most $r$. There are $O(\omega_T)$ nodes. We show that for one node, outside a set of $X$-probability $O(T^{-1/2})$, this has probability at most $e^{-\zeta T}$ for all $B$ at the same time, with $\zeta>0$ depending only on $\delta$. Each $z$ as above has such a node. By a boost we may take $y=\sqrt T\,p$ with $p=(p_1,p_1)$ as in Lemma~\ref{bar}, since $p_1^2T=\delta r/2$.
+
+\emph{Finitely many shapes.} Put $U=B\cap\sqrt TV$, an up-set of $B$, and let $D_B$ be the down-closure of $U$ in $Q$. All points of $X$ in $D_B$ are in $B$, so there are at most $T$ of them. Up to $X$-probability $e^{-cT}$ all points of $U$ have $|z|\le4T$, hence coordinates at most $4R\sqrt T/p_1$ (as in the proof of Theorem~\ref{main}, now with finitely many rectangles). Take a fixed fine grid in $[0,4R/p_1]^2$ that contains the lines $a=p_1/R$ and $b=p_1/R$. The union of its squares inside $T^{-1/2}D_B$ is one of finitely many down-sets, and it has area at most $2$ up to probability $e^{-cT}$, because it contains at most $T$ points. The squares that meet the boundary have total area at most $1$ if the grid is fine. So $D_B\subset\sqrt TD_i$ for one of finitely many grid down-sets $D_i$ of area at most $3$. We add to $D_i$ the squares that meet $[0,e^{0.2}p_1]^2$; the area stays below $4$, and $p$ is an interior point. The list of the $D_i$ depends only on $\delta$.
+
+\emph{Comparison.} Let $E_i=D_i\cap V$ and $X_i=X\cap\sqrt TE_i$. Then $U$ is a down-set of $X_i$ and an up-set of $B$. By Lemma~\ref{mono}, first (b), then (a), the times $t^B$ on $U$ are stochastically larger than the times $t^{X_i}$ on $U$, all with the same $T$. If $X\cap\Gamma_y\subset B$ then $X\cap\Gamma_y\subset U$, and
+\[\Pb\bigl(t^B\le\kappa T\text{ on }X\cap\Gamma_y\bigr)\le\Pb\bigl(t^{X_i}\le\kappa T\text{ on }X\cap\Gamma_y\bigr)\le\Pb\bigl(\tau_i\le\kappa\text{ on }[p_1,e^{0.1}p_1]^2\bigr),\]
+where $\tau_i$ is the profile of $t^{X_i}$. The last step holds if $X$ has a point in $\sqrt T[e^{0.1}p_1,e^{0.2}p_1]^2$, which is true up to probability $e^{-cT}$. The set $F=\{L\in\cM_{E_i}:L\le\kappa\text{ almost everywhere on }[p_1,e^{0.1}p_1]^2\}$ is closed. By Lemma~\ref{bar} it contains no maximiser of $J_{E_i}$. Since the supremum on $F$ is attained, $\sup_FJ_{E_i}<\sup J_{E_i}$. Proposition~\ref{ld} gives the bound $e^{-\zeta T}$, with the least $\zeta$ of the finitely many $i$.
+
+\emph{Sum over the nodes.} The exceptional $X$-probability is $O(\omega_TT^{-1/2})\to0$, and $\eps_T=O(\omega_T)e^{-\zeta T}\to0$. The bounds hold for all stems $B$ at once, since $B$ entered only through the index $i$. This proves Lemma~\ref{spread} and with it Theorem~\ref{main}.\hfill$\square$
+
+\section*{Programs}
+The folder \texttt{programs} of \url{https://github.com/arhancanli/quantavane-order-invariant-quadrant} contains two short programs. One tests the inequalities of Lemma~\ref{mono} for the first element, the identity \eqref{restrict} and the monotonicity of $s_n$ exactly on random posets with seven elements. The other tests the identity \eqref{N} and the signs and constants of Lemma~\ref{bar} in floating point arithmetic at sample points. Both contain controls, that is, wrong statements that they have to reject. The proof does not depend on the programs.
+
+\section*{Statement on the use of artificial intelligence, and status}
+Artificial intelligence was used for assistance. The author takes responsibility for the content. The paper has not been peer reviewed. The proof has not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{BL1} G.~Brightwell, M.~Luczak, Order-invariant measures on causal sets, Ann.\ Appl.\ Probab.\ 21 (2011) 1493--1536, arXiv:0901.0240.
+\bibitem{BL2} G.~Brightwell, M.~Luczak, Order-invariant measures on fixed causal sets, Combin.\ Probab.\ Comput.\ 21 (2012) 330--357, arXiv:0901.0242.
+\bibitem{CC} Y.~Chabrillac, J.-P.~Crouzeix, Continuity and differentiability properties of monotone real functions of several real variables, Math.\ Programming Stud.\ 30 (1987) 1--16.
+\bibitem{D} R.~P.~Dilworth, A decomposition theorem for partially ordered sets, Ann.\ of Math.\ 51 (1950) 161--166.
+\bibitem{LP} G.~Last, M.~D.~Penrose, Poisson process Fock space representation, chaos expansion and covariance inequalities, Probab.\ Theory Related Fields 150 (2011) 663--690, arXiv:0909.3205.
+\bibitem{P} C.~J.~Preston, A generalization of the FKG inequalities, Comm.\ Math.\ Phys.\ 36 (1974) 233--241.
+\bibitem{RS} D.~P.~Rideout, R.~D.~Sorkin, Classical sequential growth dynamics for causal sets, Phys.\ Rev.\ D 61 (2000) 024002, arXiv:gr-qc/9904062.
+\bibitem{V} B.~Vignali, Who is born first? Limit shapes for uniform linear extensions of sprinkled causal sets, Zenodo, doi:10.5281/zenodo.25382129, version 1, 18 December 2026; version 2, 23 December 2026. We cite the numbering of version 2, which is the same as in version 1 according to its description.
+\bibitem{W} L.~Wu, A new modified logarithmic Sobolev inequality for Poisson point processes and several applications, Probab.\ Theory Related Fields 118 (2000) 427--438.
+\end{thebibliography}
+\end{document}
