@@ -1,6 +1,6 @@
 # A short proof that a Poisson sprinkling of the quadrant carries no order-invariant measure
 
-**Arhan Canli** (Quantavane). Preprint, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.1, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 This note gives a short proof of a theorem first proved by Benoit Vignali ([doi:10.5281/zenodo.25382129](https://doi.org/10.5281/zenodo.25382129), 18 December 2026).
 
@@ -13,7 +13,7 @@ Let X be a Poisson process of intensity one in the quadrant (0,∞)², ordered b
 These are the answers to Problems 3 and 4 in Section 11 of [arXiv:0901.0242](https://arxiv.org/abs/0901.0242); Vignali gave them first.
 
 ## Who proved it first
-**The result is not new.** It was first proved by Benoit Vignali, *Who is born first? Limit shapes for uniform linear extensions of sprinkled causal sets*, Zenodo, 18 December 2026, [doi:10.5281/zenodo.25382129](https://doi.org/10.5281/zenodo.25382129). He also treats light cones of every dimension and gives rates for the quadrant. Our proof was written on 23 December 2026, five days after the first version of that paper was public. Our first searches did not show that paper. We found it on the same day in a second search, after the proof was written, and the proof does not use it. We have read the introduction and the statements of that paper, not its proofs.
+**The result is not new.** It was first proved by Benoit Vignali, *Who is born first? Limit shapes for uniform linear extensions of sprinkled causal sets*, Zenodo, 18 December 2026, [doi:10.5281/zenodo.25382129](https://doi.org/10.5281/zenodo.25382129). That paper also treats light cones of every dimension and gives rates for the quadrant. Our proof was written on 23 December 2026, five days after the first version of that paper was public. Our first searches did not show that paper. We found it on the same day in a second search, after the proof was written, and the proof does not use it. We have read the introduction and the statements of that paper, not its proofs.
 
 What this note offers is a short proof for the quadrant only.
 
